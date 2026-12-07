@@ -49,7 +49,7 @@ body{font-size:18px;line-height:1.6}
 .slot a{color:var(--green);font-size:.9em;font-weight:700;margin-left:8px;white-space:nowrap}
 .toggle-label{color:var(--muted);font-size:13px;font-weight:600;white-space:nowrap}
 @media(max-width:560px){.toggle-label{font-size:12px}}
-.day.is-today{background:#e4f1ff!important;border-color:#91bdec!important}</style>
+.day.is-today{background:#e4f1ff!important;border-color:#91bdec!important} .today-body{min-width:0;flex:1}.today-headline{font-size:18px;font-weight:700;margin:0 0 6px}.today-timeline{border-top:0;padding:0;margin-top:4px}.notice .today-note{margin:12px 0 0;color:var(--muted);font-size:14px}</style>
 </head>
 <body>
 <header class="top">
@@ -67,8 +67,8 @@ body{font-size:18px;line-height:1.6}
  <div class="hero-meta"><small data-ko="계획 기간" data-en="Visit dates in the draft">계획 기간</small><b data-ko="2026년 12월 6–14일" data-en="6–14 December 2026">6–14 December 2026</b><small data-ko="현지 시간: 한국 표준시 (KST)" data-en="Local time: Korea Standard Time (KST)">현지 시간: 한국 표준시 (KST)</small></div>
 </section>
 <section id="announcements" class="section">
- <div class="section-head"><div><h2 data-ko="공지사항" data-en="Announcements">공지사항</h2></div></div>
- <article class="card notice"><div class="notice-icon" aria-hidden="true">!</div><div><p data-ko="일정은 상황에 따라 변동될 수 있으니 공지사항을 확인해주세요" data-en="Schedules may change depending on circumstances, so please check the announcements.">일정은 상황에 따라 변동될 수 있으니 공지사항을 확인해주세요</p></div></article>
+ <div class="section-head"><div><h2 data-ko="오늘의 일정" data-en="Today’s Schedule">오늘의 일정</h2></div></div>
+ <article class="card notice"><div class="notice-icon" aria-hidden="true">▦</div><div class="today-body"><p id="todayDateTitle" class="today-headline"></p><div id="todaySchedule"></div><p class="today-note" data-ko="일정은 상황에 따라 변동될 수 있으니 참고해 주세요." data-en="Schedules may change depending on circumstances. Please use this as a guide.">일정은 상황에 따라 변동될 수 있으니 참고해 주세요.</p></div></article>
 </section><section id="schedule" class="section">
  <div class="section-head"><div><h2 data-ko="전체 일정 및 일일 일정" data-en="Visit Schedule">전체 일정 및 일일 일정</h2><p data-ko="날짜별 일정을 눌러 세부 시간표를 펼쳐 보세요." data-en="Select a day to open its detailed schedule.">날짜별 일정을 눌러 세부 시간표를 펼쳐 보세요.</p></div></div>
  <div class="days">
@@ -94,7 +94,7 @@ body{font-size:18px;line-height:1.6}
  <nav class="mobile-nav" aria-label="Quick links"><a href="#announcements"><span>! </span><i data-ko="공지사항" data-en="Announcements">공지사항</i></a><a href="#home"><span>⌂</span><i data-ko="안내" data-en="Home">안내</i></a><a href="#schedule"><span>▦</span><i data-ko="일정" data-en="Schedule">일정</i></a><a href="#lodging"><span>⌂</span><i data-ko="숙소" data-en="Lodging">숙소</i></a></nav>
 <script>
 (function(){var select=document.getElementById('language');function apply(lang){document.documentElement.lang=lang;document.querySelectorAll('[data-ko][data-en]').forEach(function(node){node.textContent=node.getAttribute('data-'+lang)});document.querySelectorAll('[data-'+lang+'-alt]').forEach(function(node){node.setAttribute('alt',node.getAttribute('data-'+lang+'-alt'))});try{localStorage.setItem('mecp-language',lang)}catch(e){}}try{select.value=localStorage.getItem('mecp-language')||'ko'}catch(e){}apply(select.value);select.addEventListener('change',function(){apply(select.value)})})();
-(function(){var p=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()).reduce(function(o,x){o[x.type]=x.value;return o},{});var today=p.year+"-"+p.month+"-"+p.day;document.querySelectorAll(".day[data-date]").forEach(function(day){day.classList.toggle("is-today",day.getAttribute("data-date")===today)})})();</script>
+(function(){var p=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()).reduce(function(o,x){o[x.type]=x.value;return o},{});var today=p.year+"-"+p.month+"-"+p.day;var days=document.querySelectorAll(".day[data-date]");var current=null;days.forEach(function(day){var active=day.getAttribute("data-date")===today;day.classList.toggle("is-today",active);if(active)current=day});var target=document.getElementById("todaySchedule");var title=document.getElementById("todayDateTitle");var lang=document.getElementById("language").value||"ko";if(current){var date=current.querySelector(".day-date");var name=current.querySelector(".day-title");title.setAttribute("data-ko",date.getAttribute("data-ko")+" · "+name.getAttribute("data-ko"));title.setAttribute("data-en",date.getAttribute("data-en")+" · "+name.getAttribute("data-en"));var timeline=current.querySelector(".timeline").cloneNode(true);timeline.classList.add("today-timeline");target.appendChild(timeline)}else{title.setAttribute("data-ko","오늘의 일정");title.setAttribute("data-en","Today’s Schedule");var fallback=document.createElement("p");fallback.setAttribute("data-ko","오늘은 방문 일정 기간이 아닙니다.");fallback.setAttribute("data-en","There is no visit schedule for today.");target.appendChild(fallback)}document.querySelectorAll("#todayDateTitle[data-ko][data-en],#todaySchedule [data-ko][data-en]").forEach(function(node){node.textContent=node.getAttribute("data-"+lang)})})();</script>
 </body>
 </html>
 
